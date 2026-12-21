@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09070d">
+  <meta name="description" content="Sebuah kejutan kecil untuk Vena, dari Bare.">
+  <title>Untuk Vena ♡</title>
+  <style>
+    :root{--bg:#09070d;--panel:#17111d;--pink:#f4a4bd;--rose:#d96d91;--cream:#f8e9e7;--muted:#c4b3c5;--gold:#e8cba8}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--bg)}
+    body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 24%,#302039 0%,#17111e 38%,#09070d 78%);color:#fff3f6;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+    button{font:600 12px Arial,sans-serif;letter-spacing:1.2px;color:#321a27;background:linear-gradient(135deg,#ffd2dc,#d97698);border:1px solid #ffdbe3;border-radius:999px;padding:15px 24px;box-shadow:0 8px 30px #e779a52c;cursor:pointer;transition:transform .2s,filter .2s}
+    button:active{transform:scale(.97)}button:hover{filter:brightness(1.06)}
+    #stars{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+    .star{position:absolute;color:#f7b6cb;opacity:0;animation:drift linear infinite;text-shadow:0 0 13px #ff9fbe}
+    @keyframes drift{0%{transform:translate3d(0,-8vh,0) rotate(0);opacity:0}12%{opacity:.75}85%{opacity:.5}100%{transform:translate3d(var(--shift),108vh,0) rotate(300deg);opacity:0}}
+    .topline{position:relative;z-index:1;padding:23px 18px 0;text-align:center;font:10px Arial,sans-serif;letter-spacing:4px;color:#c9a8bb}
+    main{position:relative;z-index:1;width:min(100%,620px);margin:auto;padding:22px 18px 58px}
+    .screen{text-align:center;animation:appear .8s ease both}
+    .screen[hidden]{display:none}
+    @keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .eyebrow{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:12px 0}
+    h1{font-weight:normal;font-size:clamp(42px,11vw,66px);line-height:1.05;margin:12px 0;color:#fff0f5;text-shadow:0 0 32px #ef8fb044}
+    h1 em{font-style:normal;color:var(--pink)}
+    h2{font-weight:normal;font-size:clamp(27px,7vw,38px);line-height:1.2;color:#ffe8ef;margin:14px 0}
+    .lead{font:13px/1.8 Arial,sans-serif;letter-spacing:.6px;color:var(--muted);max-width:390px;margin:0 auto}
+    .visual{position:relative;width:min(100%,420px);aspect-ratio:9/16;max-height:75svh;min-height:400px;margin:18px auto 14px;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#40213a 0%,#100b16 65%,#050408 100%);border:1px solid #f4bfd31c;box-shadow:0 24px 65px #0008,inset 0 0 45px #f5a4bf0b}
+    .web-animation{display:block;position:absolute;inset:0;width:100%;height:100%}
+    .micro{font:11px/1.7 Arial,sans-serif;color:#a995aa;letter-spacing:1px;margin:12px auto 20px}
+    .story-card{max-width:480px;margin:28px auto 24px;padding:27px 23px;border:1px solid rgba(244,164,189,.25);border-radius:22px;background:linear-gradient(145deg,rgba(24,16,30,.92),rgba(11,9,16,.96));box-shadow:0 18px 55px #0007;text-align:left}
+    .story-card p{font-size:16px;line-height:1.9;color:#eadde6;margin:0 0 15px}
+    .story-card p:last-child{margin-bottom:0}
+    .letter-card{max-width:490px;margin:25px auto;padding:28px 24px;background:linear-gradient(145deg,rgba(37,23,41,.94),rgba(18,12,24,.97));color:#f5e9ee;border:1px solid rgba(244,164,189,.28);border-radius:22px;box-shadow:0 18px 55px #0008;text-align:left}
+    .letter-card h2{text-align:center;color:var(--pink);font-size:28px;margin:0 0 19px}
+    .letter-card p{font-size:15px;line-height:1.9;margin:0 0 14px}
+    .letter-card .ask{text-align:center;font-size:20px;line-height:1.55;color:#ffd2dc;font-weight:bold;margin:22px 0 5px}
+    .final-line{font-size:clamp(23px,6vw,34px);color:#ffe5ed;margin:5px 0 8px}
+    .final-sub{font:12px/1.8 Arial,sans-serif;color:#cbb8ca;letter-spacing:1px}
+    .footer{margin-top:42px;text-align:center;font:9px Arial,sans-serif;letter-spacing:3px;color:#806d80}
+    @media (max-width:390px){.visual{max-height:72svh;min-height:360px;border-radius:20px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div id="stars" aria-hidden="true"></div>
+  <div class="topline">A LITTLE SURPRISE</div>
+  <main>
+    <section class="screen" id="flowerScreen">
+      <div class="eyebrow">sebuah kejutan kecil</div>
+      <h1>aaloo, <em>Vena.</em></h1>
+      <p class="lead">ada sesuatu yang ingin aku omongin ke kamu,  tapi sebelum itu, aku punya sesuatu untuk kamu.</p>
+      <div class="visual">
+        <canvas id="flowerCanvas" class="web-animation" aria-label="Animasi buket bunga"></canvas>
+      </div>
+      <p class="micro">sedikit bunga, untuk seseorang yang spesial ♡</p>
+      <button type="button" data-next="storyScreen">aku mau lihat ♡</button>
+    </section>
+
+    <section class="screen" id="storyScreen" hidden>
+      <div class="eyebrow">sebelum aku bilang...</div>
+      <h2>ada hal yang sudah lama ingin aku ceritakan.</h2>
+      <div class="story-card">
+        <p>aku memang nggak selalu pinter nyamoaiin sesuatu lewat kata kata.</p>
+        <p>tapi aku senang bisa kenal kamu. hal hal sederhana kadang terasa lebih berarti, dan tanpa sadar, kamu jadi seseorang yang sering muncul di pikiranku.</p>
+        <p>aku ngdakk mau membuat semuanya terdengar berlebihan. aku cuma ingin jujur tentang apa yang aku rasakan aja sihh...</p>
+      </div>
+      <button type="button" data-next="letterScreen">lanjut, ya... ♡</button>
+    </section>
+
+    <section class="screen" id="letterScreen" hidden>
+      <div class="eyebrow">ini yang sebenarnya ingin aku omongin</div>
+      <div class="letter-card">
+        <h2>untuk Vena,</h2>
+        <p>aku suka sama kamu, aku sayang sama kamu, dan aku juga cinta sama kamu.</p>
+        <p>tapi bukan berarti perasaanku selalu indah yaa hehee. ada kalanya aku marah, kesal, kecewa, bahkan mungkin benci.</p>
+        <p>aneh, ya? Rasanya seperti gado gado, banyak rasa yang bercampur jadi satu. ada manis, pedas, asin, dan sedikit pahit. tapi justru semuanya saling melengkapi dan membuatnya punya rasa tersendiri.</p>
+        <p>begitu juga perasaanku. ndak selalu sempurna, dan gakk selalu mudah dijelaskan, tapi semuanya nyata.</p>
+        <p>aku gak tau bagaimana akhirnya nanti bakal gimana. aku cuma ingin kamu tahu satu hal: aku punya perasaan yang lebih dari sekadar suka sama kamu.</p>
+        <p class="ask">Vena, mau nggak jadi pacarku ♡</p>
+      </div>
+      <p class="micro">aneh yaa, padahal kita udah janjian tanggal 25 hehe... berarti udahh resmii yaa :)</p>
+      <button type="button" data-next="heartScreen">ada satu hal terakhir... ♡</button>
+    </section>
+
+    <section class="screen" id="heartScreen" hidden>
+      <div class="eyebrow">dan satu hal lagi...</div>
+      <h2 class="final-line">I love you, Vena.</h2>
+      <p class="lead">dalam banyak bahasa, dengan satu perasaan yang sama.</p>
+      <div class="visual">
+        <canvas id="heartCanvas" class="web-animation" aria-label="Animasi hati berputar dan berdetak"></canvas>
+      </div>
+      <p class="final-sub">— dari aku untuk untukmu Vena ♡</p>
+    </section>
+    <div class="footer">MADE WITH CARE · 25 DESEMBER</div>
+  </main>
+  <script>
+    const starLayer=document.getElementById('stars');
+    for(let i=0;i<34;i++){
+      const s=document.createElement('span');s.className='star';s.textContent=['✦','·','♡'][i%3];
+      s.style.left=(Math.random()*100)+'%';s.style.fontSize=(8+Math.random()*12)+'px';
+      s.style.animationDuration=(9+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*18)+'s';
+      s.style.setProperty('--shift',(Math.random()*130-65)+'px');starLayer.appendChild(s);
+    }
+    document.querySelectorAll('[data-next]').forEach(button=>button.addEventListener('click',()=>{
+      const current=button.closest('.screen');
+      const next=document.getElementById(button.dataset.next);
+      if(current)current.hidden=true;
+      next.hidden=false;
+      next.scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+  </script>
+  <script src="assets/bouquet.js" defer></script>
+  <script src="assets/heart.js" defer></script>
+</body>
+</html>
